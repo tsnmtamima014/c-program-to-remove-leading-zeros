@@ -1,0 +1,43 @@
+#include <string.h>
+#include <stdbool.h>
+ char* removeLeadingZeros(char *str) {
+    if (str == NULL || *str == '\0') {
+        return str;
+    }
+ int len = strlen(str);
+    int first_digit_index = 0;
+    while (first_digit_index < len && str[first_digit_index] == '0') {
+        first_digit_index++;
+    }
+    if (first_digit_index == len) {
+        if (len > 0) {
+            str[0] = '0';
+            str[1] = '\0';
+            return str;
+        } else {
+            return str;
+        }
+    }
+    int i;
+    for (i = 0; i < len - first_digit_index; i++) {
+        str[i] = str[first_digit_index + i];
+    }
+    str[i] = '\0';
+    return str;
+}
+int main() {
+    char s1[] = "00012345";
+    char s2[] = "0000";
+    char s3[] = "10050";
+    char s4[] = "0";
+    char s5[] = "";
+    char s6[] = "01010";
+     printf("Original: \"%s\" -> Result: \"%s\"\n", s1, removeLeadingZeros(s1));
+    printf("Original: \"%s\" -> Result: \"%s\"\n", s2, removeLeadingZeros(s2));
+    printf("Original: \"%s\" -> Result: \"%s\"\n", s3, removeLeadingZeros(s3));
+    printf("Original: \"%s\" -> Result: \"%s\"\n", s4, removeLeadingZeros(s4));
+    printf("Original: \"%s\" -> Result: \"%s\"\n", s5, removeLeadingZeros(s5));
+    printf("Original: \"%s\" -> Result: \"%s\"\n", s6, removeLeadingZeros(s6));
+
+    return 0;
+}
